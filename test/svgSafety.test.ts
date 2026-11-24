@@ -19,6 +19,8 @@ describe('findSvgActiveContent: real icon markup passes', () => {
     ['Inkscape metadata', svg('<metadata><rdf:RDF><cc:Work><dc:format>image/svg+xml</dc:format><cc:license rdf:resource="http://creativecommons.org/licenses/by/4.0/"/></cc:Work></rdf:RDF></metadata><sodipodi:namedview pagecolor="#fff" inkscape:zoom="1"/><path d="M0 0"/>', ' xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"')],
     ['text that mentions words like "one" and "online"', svg('<title>Online status icon</title><text font-family="Montserrat">one</text>')],
     ['UTF-8 BOM', `\ufeff${svg('<path d="M0 0"/>')}`],
+    ['clean nested SVG in a filter', svg(`<filter id="f"><feImage href="data:image/svg+xml;base64,${btoa('<svg xmlns="http://www.w3.org/2000/svg"><circle r="2"/></svg>')}"/></filter>`)],
+    ['embedded web font', svg('<style>@font-face{font-family:x;src:url(data:font/woff2;base64,d09GMgABAAAAAA==)}</style><text font-family="x">A</text>')],
   ])('%s', (_name, markup) => {
     expect(findSvgActiveContent(encode(markup))).toBeNull();
   });
@@ -51,7 +53,9 @@ describe('findSvgActiveContent: active content is rejected', () => {
     ['animate onload', svg('<animate attributeName="onload" values="alert(1)"/>'), 'animated link or handler'],
     ['xlink:href animation', svg('<a><animate attributeName="xlink:href" values="https://evil.example"/></a>'), 'animated link or handler'],
     ['data:text/html link', svg('<a href="data:text/html,<script>alert(1)</script>"><path/></a>'), '<script> element'],
-    ['nested SVG via data:', svg('<image href="data:image/svg+xml;base64,PHN2Zz4="/>'), 'data:image/svg+xml URL'],
+    ['nested SVG with a script', svg(`<image href="data:image/svg+xml;base64,${btoa('<svg><script>alert(1)</script></svg>')}"/>`), 'nested SVG: <script> element'],
+    ['nested SVG, URL-encoded handler', svg(`<image href="data:image/svg+xml,${encodeURIComponent('<svg onload="x()"/>')}"/>`), 'nested SVG: onload attribute'],
+    ['non-image data: link', svg('<image href="data:application/octet-stream;base64,AAAA"/>'), 'data:application/octet-stream URL'],
     ['external image', svg('<image href="https://evil.example/track.png"/>'), 'external reference'],
     ['protocol-relative use', svg('<use href="//evil.example/sprite.svg#a"/>'), 'external reference'],
     ['relative file reference', svg('<use href="other.svg#a"/>'), 'external reference'],

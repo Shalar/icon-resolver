@@ -5,7 +5,7 @@ import type { RemoteSource, ResolvedIcon } from '../types.js';
 import { discoverIconLinks } from './discover.js';
 import { HostPolicy, type HostLookup, type HostPolicyOptions } from './hostPolicy.js';
 import { sniffImageType } from './sniff.js';
-import { findSvgActiveContent } from './svgSafety.js';
+import { findSvgActiveContent, prepareSvg } from './svgSafety.js';
 import type { IconStore, StoredIcon } from './stores.js';
 
 export type FetchLike = (url: string, init: RequestInit) => Promise<Response>;
@@ -29,6 +29,12 @@ export interface IconFetcherOptions {
   /** Cached icons younger than this are not fetched again. Default 7 days. */
   readonly maxAgeMs?: number;
   readonly userAgent?: string;
+  /**
+   * Repair known export-tool leftovers in SVGs that fail the safety check (empty scripts,
+   * Illustrator placeholders, comments, dead links, remote fonts, ...) and re-check the result.
+   * Clean SVGs are always stored unchanged. Default true; false rejects anything not clean.
+   */
+  readonly cleanSvgJunk?: boolean;
 }
 
 export type WarmStatus = 'stored' | 'cached' | 'not-remote' | 'failed';
@@ -41,6 +47,8 @@ export interface WarmResult {
   readonly errors?: readonly string[];
   /** On failure: an older cached copy exists and was left untouched, so it is still served. */
   readonly keptStale?: boolean;
+  /** What was repaired in a stored SVG, when it needed cleaning. */
+  readonly cleaned?: readonly string[];
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -60,6 +68,7 @@ export class IconFetcher {
   private readonly maxRedirects: number;
   private readonly maxAgeMs: number;
   private readonly userAgent: string;
+  private readonly cleanSvgJunk: boolean;
   private readonly inFlight = new Map<string, Promise<WarmResult>>();
 
   public constructor(options: IconFetcherOptions) {
@@ -72,6 +81,7 @@ export class IconFetcher {
     this.maxRedirects = options.maxRedirects ?? 3;
     this.maxAgeMs = options.maxAgeMs ?? 7 * DAY_MS;
     this.userAgent = options.userAgent ?? 'diademwom-icon-resolver';
+    this.cleanSvgJunk = options.cleanSvgJunk !== false;
   }
 
   /** Reads a cached icon. Never touches the network. Invalid keys return null. */
@@ -105,11 +115,12 @@ export class IconFetcher {
     const errors: string[] = [];
     const candidates = [...(await this.discover(remote, errors)), ...remote.sources];
     for (const candidate of [...new Set(candidates)]) {
-      const icon = await this.fetchImage(candidate, errors);
-      if (icon === null) continue;
+      const fetched = await this.fetchImage(candidate, errors);
+      if (fetched === null) continue;
       // Only a fully fetched, validated icon replaces the cached copy; failures never touch the store.
-      await this.store.put(remote.key, icon);
-      return { status: 'stored', key: remote.key, sourceUrl: icon.sourceUrl };
+      await this.store.put(remote.key, fetched.icon);
+      const stored = { status: 'stored', key: remote.key, sourceUrl: fetched.icon.sourceUrl } as const;
+      return fetched.cleaned.length === 0 ? stored : { ...stored, cleaned: fetched.cleaned };
     }
     return { status: 'failed', key: remote.key, errors, keptStale: existing !== null };
   }
@@ -134,7 +145,7 @@ export class IconFetcher {
     return discoverIconLinks(new TextDecoder().decode(bytes), response.url);
   }
 
-  private async fetchImage(url: string, errors: string[]): Promise<StoredIcon | null> {
+  private async fetchImage(url: string, errors: string[]): Promise<{ readonly icon: StoredIcon; readonly cleaned: readonly string[] } | null> {
     const result = await this.request(url, 'image/*', errors);
     if (result === null) return null;
     let bytes: Uint8Array | null;
@@ -153,14 +164,26 @@ export class IconFetcher {
       errors.push(`${url}: not an image`);
       return null;
     }
+    let body: Uint8Array = bytes;
+    let cleaned: readonly string[] = [];
     if (contentType === 'image/svg+xml') {
-      const problem = findSvgActiveContent(bytes);
-      if (problem !== null) {
-        errors.push(`${url}: SVG contains active content (${problem})`);
-        return null;
+      if (this.cleanSvgJunk) {
+        const prepared = prepareSvg(bytes);
+        if (!prepared.ok) {
+          errors.push(`${url}: SVG contains active content (${prepared.reason})`);
+          return null;
+        }
+        body = prepared.bytes;
+        cleaned = prepared.cleaned;
+      } else {
+        const problem = findSvgActiveContent(bytes);
+        if (problem !== null) {
+          errors.push(`${url}: SVG contains active content (${problem})`);
+          return null;
+        }
       }
     }
-    return { contentType, body: bytes, sourceUrl: result.url.href, fetchedAt: Date.now() };
+    return { icon: { contentType, body, sourceUrl: result.url.href, fetchedAt: Date.now() }, cleaned };
   }
 
   /** GET with manual redirects; every hop is checked against UrlGuard and the host policy. */

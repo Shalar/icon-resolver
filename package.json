@@ -1,6 +1,6 @@
 {
   "name": "@diademwom/icon-resolver",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Framework-free resolver that turns Dashy-style icon strings into typed render metadata.",
   "author": "Shalar",
   "license": "MIT",
