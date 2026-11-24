@@ -70,7 +70,7 @@ export class IconFetcher {
     this.maxHtmlBytes = IconFetcher.positive(options.maxHtmlBytes ?? 512 * 1024, 'maxHtmlBytes');
     this.maxRedirects = options.maxRedirects ?? 3;
     this.maxAgeMs = options.maxAgeMs ?? 7 * DAY_MS;
-    this.userAgent = options.userAgent ?? 'diadem-icon-resolver';
+    this.userAgent = options.userAgent ?? 'diademwom-icon-resolver';
   }
 
   /** Reads a cached icon. Never touches the network. Invalid keys return null. */

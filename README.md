@@ -1,4 +1,4 @@
-# @diadem/icon-resolver
+# @diademwom/icon-resolver
 
 Turns a Dashy-style icon string (`fa-rocket`, `mdi-alien`, `hl-plex`, `:rocket:`, …) into a typed
 description of what to render. It renders nothing itself, has no framework or DOM dependency,
@@ -8,11 +8,24 @@ It is built for apps where an admin types an icon string per item: every string 
 untrusted, bad strings return a fallback instead of throwing, and `explain()` tells the admin
 UI why a fallback was used.
 
+## Install
+
+Published privately on Verdaccio for now. Point the scope at it in your app's `.npmrc`,
+and keep the auth token in `~/.npmrc`:
+
+```ini
+@diademwom:registry=https://registry.example.invalid/
+```
+
+```sh
+npm install @diademwom/icon-resolver
+```
+
 ## Usage
 
 ```ts
-import { IconResolver, getDefaultProviders, CustomProvider } from '@diadem/icon-resolver';
-import { loadMaterialDesignIcons } from '@diadem/icon-resolver/mdi';
+import { IconResolver, getDefaultProviders, CustomProvider } from '@diademwom/icon-resolver';
+import { loadMaterialDesignIcons } from '@diademwom/icon-resolver/mdi';
 
 const resolver = new IconResolver({
   providers: [
@@ -78,7 +91,7 @@ const resolver = new IconResolver({
 On the server, `IconFetcher` grabs each icon once and stores it:
 
 ```ts
-import { IconFetcher, FileSystemIconStore, iconResponseHeaders } from '@diadem/icon-resolver/server';
+import { IconFetcher, FileSystemIconStore, iconResponseHeaders } from '@diademwom/icon-resolver/server';
 
 const fetcher = new IconFetcher({ store: new FileSystemIconStore('/data/icon-cache') });
 
@@ -107,7 +120,7 @@ return new Response(icon.body, { headers: iconResponseHeaders(icon) });
 Each app keeps its own icons folder. Set it in code, or with the `ICON_DIR` env var:
 
 ```ts
-import { loadLocalImageProvider } from '@diadem/icon-resolver/server';
+import { loadLocalImageProvider } from '@diademwom/icon-resolver/server';
 
 const local = await loadLocalImageProvider({ baseUrl: '/item-icons', directory: config.iconDir }); // or ICON_DIR
 const resolver = new IconResolver({ providers: [local.provider, ...getDefaultProviders()] });
@@ -130,8 +143,8 @@ Pro styles (`fal`, `fat`, `fad`, `fass`, `fa-light`, `fa-sharp`, `fa-duotone`, `
 licence, which is a Font Awesome **Kit code** (10 hex characters, the same value Dashy calls `fontAwesomeKey`).
 
 ```ts
-import { FontAwesomeProvider, readFontAwesomeLicense } from '@diadem/icon-resolver';
-import { fontAwesomeLicenseFromEnv } from '@diadem/icon-resolver/server';
+import { FontAwesomeProvider, readFontAwesomeLicense } from '@diademwom/icon-resolver';
+import { fontAwesomeLicenseFromEnv } from '@diademwom/icon-resolver/server';
 
 // From code, from process.env.FONTAWESOME_LICENSE, or from any env record (e.g. import.meta.env):
 const fa = await FontAwesomeProvider.create({ license: fontAwesomeLicenseFromEnv() });

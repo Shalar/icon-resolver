@@ -10,7 +10,7 @@ Conventions
 - Optional peer data packages are imported only from src/sets/* (subpath exports), never from the core.
 
 File Index
-- package.json: Package manifest for @diadem/icon-resolver, with subpath exports (., ./server, ./mdi, ./simple-icons, ./emoji-shortcodes)
+- package.json: Package manifest for @diademwom/icon-resolver, with subpath exports (., ./server, ./mdi, ./simple-icons, ./emoji-shortcodes)
 - LICENSE: MIT, © Shalar
 - README.md: Usage, string forms, Font Awesome licence, safety, bundle sizes, licences
 - src/AGENTS.md: Index for source files and providers
