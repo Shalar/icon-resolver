@@ -1,0 +1,76 @@
+{
+  "name": "@diadem/icon-resolver",
+  "version": "0.3.0",
+  "description": "Framework-free resolver that turns Dashy-style icon strings into typed render metadata.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./mdi": {
+      "types": "./dist/sets/mdi.d.ts",
+      "import": "./dist/sets/mdi.js"
+    },
+    "./simple-icons": {
+      "types": "./dist/sets/simpleIcons.d.ts",
+      "import": "./dist/sets/simpleIcons.js"
+    },
+    "./emoji-shortcodes": {
+      "types": "./dist/sets/emojiShortcodes.d.ts",
+      "import": "./dist/sets/emojiShortcodes.js"
+    },
+    "./server": {
+      "types": "./dist/server/index.d.ts",
+      "import": "./dist/server/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p src/server/tsconfig.json && tsc -p test/tsconfig.json",
+    "lint": "eslint .",
+    "test": "npm run build && vitest run",
+    "measure": "npm run build && node scripts/measure-bundles.mjs"
+  },
+  "dependencies": {
+    "@iconify/types": "2.0.0",
+    "@iconify/utils": "3.1.7"
+  },
+  "peerDependencies": {
+    "@iconify-json/mdi": "^1.2.3",
+    "@iconify-json/simple-icons": "^1.2.101",
+    "emojibase-data": "^18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@iconify-json/mdi": {
+      "optional": true
+    },
+    "@iconify-json/simple-icons": {
+      "optional": true
+    },
+    "emojibase-data": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@iconify-json/mdi": "1.2.3",
+    "@iconify-json/simple-icons": "1.2.101",
+    "@types/node": "24.19.2",
+    "emojibase-data": "18.0.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.14.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.1",
+    "vitest": "5.1.0"
+  },
+  "author": "Shalar"
+}
