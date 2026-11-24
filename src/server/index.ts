@@ -18,6 +18,7 @@ export {
   type LocalIconFolderRefresh,
 } from './localFolder.js';
 export { sniffImageType } from './sniff.js';
+export { findSvgActiveContent } from './svgSafety.js';
 export { FileSystemIconStore, MemoryIconStore, type IconStore, type StoredIcon } from './stores.js';
 
 /** Reads the Font Awesome licence (Kit code) from `process.env`. */

@@ -5,6 +5,7 @@ import type { RemoteSource, ResolvedIcon } from '../types.js';
 import { discoverIconLinks } from './discover.js';
 import { HostPolicy, type HostLookup, type HostPolicyOptions } from './hostPolicy.js';
 import { sniffImageType } from './sniff.js';
+import { findSvgActiveContent } from './svgSafety.js';
 import type { IconStore, StoredIcon } from './stores.js';
 
 export type FetchLike = (url: string, init: RequestInit) => Promise<Response>;
@@ -151,6 +152,13 @@ export class IconFetcher {
     if (contentType === null) {
       errors.push(`${url}: not an image`);
       return null;
+    }
+    if (contentType === 'image/svg+xml') {
+      const problem = findSvgActiveContent(bytes);
+      if (problem !== null) {
+        errors.push(`${url}: SVG contains active content (${problem})`);
+        return null;
+      }
     }
     return { contentType, body: bytes, sourceUrl: result.url.href, fetchedAt: Date.now() };
   }

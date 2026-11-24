@@ -7,7 +7,7 @@ Conventions
 
 File Index
 - index.ts: Public API exports
-- server/: Node-only entry (subpath ./server): IconFetcher, IconStore implementations, HostPolicy, icon link discovery, byte sniffing, local folder scan, fontAwesomeLicenseFromEnv()
+- server/: Node-only entry (subpath ./server): IconFetcher, IconStore implementations, HostPolicy, icon link discovery, byte sniffing, SVG active-content rejection (svgSafety.ts), local folder scan, fontAwesomeLicenseFromEnv()
 - cacheKey.ts / sha256.ts: Collision-free cache key escaping and validation, and pure-JS SHA-256
 - IconResolver.ts: Provider pipeline, fallback chain, explain()
 - types.ts: ResolvedIcon, IconProvider, IconContext, FailureReason and options
