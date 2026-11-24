@@ -2,7 +2,12 @@
   "name": "@diadem/icon-resolver",
   "version": "0.3.0",
   "description": "Framework-free resolver that turns Dashy-style icon strings into typed render metadata.",
+  "author": "Shalar",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shalar/icon-resolver.git"
+  },
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.js",
@@ -34,12 +39,17 @@
     "README.md",
     "LICENSE"
   ],
+  "publishConfig": {
+    "registry": "https://registry.example.invalid/"
+  },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json && tsc -p src/server/tsconfig.json && tsc -p test/tsconfig.json",
     "lint": "eslint .",
     "test": "npm run build && vitest run",
-    "measure": "npm run build && node scripts/measure-bundles.mjs"
+    "measure": "npm run build && node scripts/measure-bundles.mjs",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm test"
   },
   "dependencies": {
     "@iconify/types": "2.0.0",
@@ -71,6 +81,5 @@
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.1",
     "vitest": "5.1.0"
-  },
-  "author": "Shalar"
+  }
 }
