@@ -10,16 +10,11 @@ UI why a fallback was used.
 
 ## Install
 
-Published privately on Verdaccio for now. Point the scope at it in your app's `.npmrc`,
-and keep the auth token in `~/.npmrc`:
-
-```ini
-@diademwom:registry=https://registry.example.invalid/
-```
-
 ```sh
 npm install @diademwom/icon-resolver
 ```
+
+ESM only, Node 22 or later (or any modern browser for the resolver itself; the `/server` entry is for Node).
 
 ## Usage
 

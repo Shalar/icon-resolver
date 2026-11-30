@@ -1,12 +1,30 @@
 {
   "name": "@diademwom/icon-resolver",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Framework-free resolver that turns Dashy-style icon strings into typed render metadata.",
   "author": "Shalar",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Shalar/icon-resolver.git"
+  },
+  "homepage": "https://github.com/Shalar/icon-resolver#readme",
+  "bugs": {
+    "url": "https://github.com/Shalar/icon-resolver/issues"
+  },
+  "keywords": [
+    "icons",
+    "dashboard",
+    "dashy",
+    "font-awesome",
+    "material-design-icons",
+    "simple-icons",
+    "emoji",
+    "favicon",
+    "svg"
+  ],
+  "engines": {
+    "node": ">=22"
   },
   "type": "module",
   "sideEffects": false,
@@ -37,10 +55,11 @@
   "files": [
     "dist",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "publishConfig": {
-    "registry": "https://registry.example.invalid/"
+    "access": "public"
   },
   "scripts": {
     "build": "npm run clean && tsc -p tsconfig.build.json",
@@ -52,8 +71,8 @@
     "prepublishOnly": "npm run typecheck && npm run lint && npm test"
   },
   "dependencies": {
-    "@iconify/types": "2.0.0",
-    "@iconify/utils": "3.1.7"
+    "@iconify/types": "^2.0.0",
+    "@iconify/utils": "^3.1.7"
   },
   "peerDependencies": {
     "@iconify-json/mdi": "^1.2.3",
