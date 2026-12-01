@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.4
+
+- First release published from GitHub Actions with npm trusted publishing (provenance attached). No code changes.
+
 ## 0.3.3
 
 First public release on npmjs.
