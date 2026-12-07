@@ -53,8 +53,8 @@ describe('safety rules', () => {
     '../../etc/passwd.png',
     'icons/../../secret.png',
     'a/b/c/d/e.png',
-    'custom:../secret',
-    'custom:a..b',
+    'custom-../secret',
+    'custom-a..b',
   ])('rejects path traversal: %s', rejected);
 
   it.each([
@@ -68,8 +68,8 @@ describe('safety rules', () => {
     'https:// example.com/a.png',
     'https://exa mple.com/a.png',
     'http:\\\\evil.example\\a.png',
-    'custom:evil',
-    'custom:proto',
+    'custom-evil',
+    'custom-proto',
   ])('rejects unsafe URLs: %s', rejected);
 
   it('rejects SVG markup and long input', () => {

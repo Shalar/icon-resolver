@@ -60,7 +60,7 @@ export class UrlGuard {
 }
 
 /**
- * Validates a URL or root-relative path supplied by app code (custom: callbacks, mirror base URLs).
+ * Validates a URL or root-relative path supplied by app code (custom- callbacks, mirror base URLs).
  * Allows `https://...`, `http://...` and `/path`, never `//host`, `javascript:`, `data:` and the like.
  */
 export function isSafeAppUrl(value: string): boolean {

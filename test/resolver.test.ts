@@ -63,8 +63,8 @@ describe('IconResolver', () => {
 
   it('tries the next matching provider when one fails', () => {
     const custom = new CustomProvider(() => null);
-    const backup = new StaticProvider('backup', 'custom:', 'backup');
-    expect(new IconResolver({ providers: [custom, backup] }).resolve('custom:a')).toEqual({ kind: 'text', text: 'backup' });
+    const backup = new StaticProvider('backup', 'custom-', 'backup');
+    expect(new IconResolver({ providers: [custom, backup] }).resolve('custom-a')).toEqual({ kind: 'text', text: 'backup' });
   });
 
   it('treats a throwing provider as a failure', () => {

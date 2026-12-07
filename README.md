@@ -59,7 +59,7 @@ Render each result kind like this, and you need no escaping rules of your own:
 | `generative` | `GenerativeProvider` (seed from `context.seed` or URL host) | svg | none |
 | `favicon`, `favicon-local` | `FaviconProvider` | image | the item's own site (directly, or grabbed by the server) |
 | `favicon-google` … | `FaviconApiProvider({ enabled: [...] })` | image | browser → that third party |
-| `custom:my-logo` | `CustomProvider(lookup)` | image | depends on the app |
+| `custom-my-logo` | `CustomProvider(lookup)` | image | depends on the app |
 | `maltrail.png`, `networking/monit.png` | `LocalImageProvider`, or `loadLocalImageProvider()` from `/server` | image | the app's own server |
 | `https://…` | `DirectUrlProvider({ allowedHosts })` | image | browser → that host |
 

@@ -9,7 +9,7 @@ const KNOWN_FORMS: readonly RegExp[] = [
   /^(?:mdi|si|hl|sh)-/i,
   /^favicon(?:-[a-z]+)?$/i,
   /^generative$/i,
-  /^custom:/i,
+  /^custom-/i,
   /^:[\w+-]+:$/,
   /^U\+[0-9a-f]{4,6}$/i,
   /\p{Extended_Pictographic}/u,

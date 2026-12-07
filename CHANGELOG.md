@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+
+### Changed
+- **Custom icons are `custom-<name>`** (was `custom:<name>`), so every prefix ends in `-` like `fa-`, `mdi-`, `si-`, `hl-` and `sh-`. The old `custom:` form is no longer recognised; apps that stored it should rewrite it.
+
 ## 0.3.4
 
 - First release published from GitHub Actions with npm trusted publishing (provenance attached). No code changes.

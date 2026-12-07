@@ -17,7 +17,7 @@ export interface DefaultProviderOptions {
 /**
  * Providers that need no icon data and contact no third party, kept alphabetized.
  * Their prefixes do not overlap, so this order is safe; put custom providers first to override.
- * Add Iconify sets, `custom:`, local files, direct URLs and favicon APIs explicitly.
+ * Add Iconify sets, `custom-`, local files, direct URLs and favicon APIs explicitly.
  */
 export function getDefaultProviders(options: DefaultProviderOptions = {}): IconProvider[] {
   return [

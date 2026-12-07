@@ -113,8 +113,10 @@ describe('icon string forms', () => {
     expect(resolver.resolve('generative', item).kind).toBe('svg');
   });
 
-  it('custom: uses the callback', () => {
-    expect(resolver.resolve('custom:my-logo')).toEqual({ kind: 'image', src: '/uploads/my-logo.png' });
+  it('custom- uses the callback', () => {
+    expect(resolver.resolve('custom-my-logo')).toEqual({ kind: 'image', src: '/uploads/my-logo.png' });
+    // The old colon form is gone, so it doesn't resolve to the custom icon.
+    expect(resolver.resolve('custom:my-logo')).not.toEqual({ kind: 'image', src: '/uploads/my-logo.png' });
   });
 
   it('local filenames, including sub-folders', () => {
@@ -129,7 +131,7 @@ describe('icon string forms', () => {
   });
 
   it('never makes a network request while resolving', () => {
-    for (const value of ['fa-rocket', 'mdi-alien', 'si-portainer', 'hl-x', 'sh-x', ':rocket:', 'generative', 'favicon', 'favicon-google', 'custom:my-logo', 'https://a.example/x.png', 'nope']) {
+    for (const value of ['fa-rocket', 'mdi-alien', 'si-portainer', 'hl-x', 'sh-x', ':rocket:', 'generative', 'favicon', 'favicon-google', 'custom-my-logo', 'https://a.example/x.png', 'nope']) {
       resolver.resolve(value, item);
     }
     expect(networkCalls).toEqual([]);
